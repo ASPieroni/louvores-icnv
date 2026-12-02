@@ -1,0 +1,33 @@
+LOUVORES ICNV — PACOTE WEB EXPERIMENTAL PARA iPad 2 / iOS 9.3.x
+
+Esta pasta está organizada para publicação no GitHub Pages. É uma amostra separada; o original e o Android não foram alterados.
+
+ATENÇÃO SOBRE PWA NO iOS 9
+O Safari do iOS 9 não suporta Service Workers nem instalação PWA moderna. No iPad, abra o endereço HTTPS publicado no Safari e use Compartilhar → Adicionar à Tela de Início. O manifest e o service worker incluídos são para navegadores modernos e não habilitam modo offline no iOS 9.
+
+PUBLICAÇÃO
+1. Envie o conteúdo desta pasta para a raiz do seu repositório GitHub, mantendo icons/ e pdfjs/.
+2. Em Settings → Pages, selecione Deploy from a branch, a branch principal e / (root). Salve e aguarde a publicação.
+3. Abra o endereço HTTPS gerado no Safari do iPad e use Compartilhar → Adicionar à Tela de Início.
+4. Não abra index.html como arquivo local. Acesse a publicação por HTTPS.
+
+DADOS E BACKUP
+Catálogo, preferências e anotações são guardados no Safari deste iPad, em localStorage; os PDFs usam IndexedDB. Esses dados não sincronizam automaticamente com o Android. O controle remoto Firebase incluído compartilha somente o louvor aberto e o tom/transposição, pela sala ICNV2027, no mesmo formato do Android. Não sincroniza catálogo, favoritos, anotações ou PDFs. Os dados locais dependem do endereço do site; antes de trocar o endereço, exporte um backup no app.
+
+FIREBASE
+O projeto precisa permitir login anônimo e as regras atuais do Realtime Database precisam autorizar as operações para usuários autenticados. O pacote não altera regras. Não deixe o banco aberto para leitura/escrita pública; o código da sala é fixo, não é senha. Se houver erro de autenticação ou permissão, confira o Console do Firebase. Os arquivos usam Firebase Web SDK 8.10.1, versão global compatível com Safari antigo, com polyfills locais.
+
+Abra “Controle remoto / Sincronização”. No aparelho mestre toque “Iniciar controle”; no acompanhante toque “Conectar ao mestre”. Os dois precisam de internet e do mesmo projeto Firebase. A autenticação, regras e conexão real ainda precisam ser confirmadas no iPad físico; os testes feitos até agora são simulados.
+
+ARQUIVOS
+- index.html — app experimental e catálogo.
+- manifest.webmanifest — metadados PWA para navegadores modernos.
+- sw.js — cache offline para navegadores modernos; não opera no iOS 9.
+- icons/ — ícones da Tela de Início e do manifest.
+- pep.js — polyfill Pointer Events.
+- pdfjs/ — biblioteca PDF.js local e worker.
+- firebase-config.js e firebase-sync-compat.js — configuração e controle remoto Firebase compatível com iOS 9.
+- firebase/ — SDK Firebase 8.10.1 global, core-js e fetch polyfill locais, com licenças.
+- .nojekyll e arquivos de licença.
+
+É uma tentativa de compatibilidade, não um app .ipa nem uma versão certificada. Busca, gestos, cadastro, armazenamento, PDF, som e aparência ainda precisam ser testados no iPad físico. DOCX e YouTube dependem de internet.
